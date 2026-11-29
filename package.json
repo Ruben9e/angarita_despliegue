@@ -1,0 +1,10 @@
+{
+  "name": "angarita-despliegue-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Frontend y backend sencillo sin base de datos listo para desplegar en Vercel",
+  "scripts": {
+    "dev": "node dev-server.js"
+  }
+}

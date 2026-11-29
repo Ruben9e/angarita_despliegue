@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend + Backend en Vercel</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <span class="badge">Sin base de datos</span>
+      <h1>Demo Frontend + Backend en Vercel</h1>
+      <p class="subtitle">
+        Frontend estático en <code>/public</code> conectado a una función serverless en <code>/api/hola</code>.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1. Verificar estado de la API (GET)</h2>
+      <p>Consulta el endpoint <code>GET /api/hola</code> y muestra el JSON devuelto por el backend.</p>
+      <button id="btn-check" type="button">Probar GET /api/hola</button>
+    </section>
+
+    <section class="card">
+      <h2>2. Enviar datos al backend (POST)</h2>
+      <form id="form-saludo" class="form">
+        <label for="input-nombre">Tu nombre</label>
+        <div class="input-row">
+          <input
+            id="input-nombre"
+            name="nombre"
+            type="text"
+            placeholder="Ej. Carlos"
+            required
+          />
+          <button type="submit">Enviar saludo</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="result-header">
+        <h2>Respuesta del servidor</h2>
+        <span id="status-pill" class="status-pill idle">Esperando</span>
+      </div>
+      <pre id="output" class="output">{ "info": "Haz clic en un botón para llamar al backend." }</pre>
+    </section>
+
+    <details class="card optional-config">
+      <summary>Opcional: probar otro backend (ej. tu API Java en Azure)</summary>
+      <p class="hint">
+        Déjalo vacío para usar el backend de Vercel (<code>/api/hola</code>). Si despliegas tu
+        <code>HolaController</code> en Azure, pega aquí su URL base (ej. <code>https://tu-api.azurewebsites.net</code>)
+        y recuerda habilitar <code>@CrossOrigin</code> en Spring Boot.
+      </p>
+      <input
+        id="input-base-url"
+        type="url"
+        placeholder="https://tu-api.azurewebsites.net (opcional)"
+      />
+    </details>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
